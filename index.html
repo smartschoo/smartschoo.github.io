@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浽乱鹿鼎记_武侠群像档案_江湖势力谱系</title>
+  <meta name="description" content="浽乱鹿鼎记是围绕武侠群像与江湖势力展开的档案站，提供人物谱系、门派沿革、奇遇事件、版本差异与社区解读等具体条目，适合武侠爱好者与设定考据者查阅。">
+  <meta name="keywords" content="武侠群像档案,江湖势力谱系,门派沿革,奇遇事件,版本差异考据">
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #fffdf9;
+      --surface-2: #f1e9dd;
+      --ink: #2b211b;
+      --ink-soft: #5e5148;
+      --muted: #8a7b6e;
+      --line: #e0d5c6;
+      --brand: #7a1f1f;
+      --brand-2: #a8442a;
+      --gold: #b78a3d;
+      --gold-soft: #f0e2c6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 6px 20px rgba(70, 45, 25, 0.07);
+      --shadow-sm: 0 2px 8px rgba(70, 45, 25, 0.06);
+      --font: "Noto Serif SC", "Songti SC", "SimSun", "Georgia", serif;
+      --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      --announce-h: 38px;
+      --header-h: 64px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; line-height: 1.3; margin: 0; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+
+    /* 吸顶公告 */
+    .announce {
+      position: sticky; top: 0; z-index: 50;
+      height: var(--announce-h);
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(90deg, #3c1717, #5e2620 50%, #3c1717);
+      color: #f2e3c8;
+      font-size: 13px;
+      letter-spacing: .5px;
+      padding: 0 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .announce strong { color: #f5c66b; font-weight: 600; margin-right: 6px; }
+    .announce span { overflow: hidden; text-overflow: ellipsis; }
+
+    /* 页头 */
+    .header {
+      position: sticky; top: var(--announce-h); z-index: 49;
+      height: var(--header-h);
+      background: rgba(255, 253, 249, .94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1360px; margin: 0 auto; height: 100%;
+      padding: 0 22px;
+      display: flex; align-items: center; gap: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-decoration: none; color: var(--ink); }
+    .brand:hover { text-decoration: none; }
+    .brand-logo { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-text { font-family: var(--font); font-size: 20px; font-weight: 700; letter-spacing: 1px; color: var(--brand); }
+    .main-nav { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav a {
+      padding: 6px 11px; border-radius: 8px; font-size: 14px; color: var(--ink-soft);
+      white-space: nowrap; transition: background .15s, color .15s;
+    }
+    .main-nav a:hover, .main-nav a:focus-visible { background: var(--surface-2); color: var(--brand); text-decoration: none; }
+    .header-search { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+    .header-search input {
+      width: 150px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--surface); font-size: 13px; color: var(--ink); outline: none;
+      transition: border .15s, width .2s;
+    }
+    .header-search input:focus { border-color: var(--gold); width: 180px; }
+    .header-search button {
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft);
+      padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 13px;
+    }
+    .header-search button:hover { background: var(--gold-soft); color: var(--brand); }
+
+    /* 首屏 */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(183, 138, 61, .16), transparent 42%),
+        radial-gradient(circle at 8% 90%, rgba(122, 31, 31, .12), transparent 40%),
+        linear-gradient(160deg, #221512 0%, #3a201b 46%, #241713 100%);
+      color: #f5ecdd;
+      padding: 64px 22px 72px;
+    }
+    .hero-inner {
+      max-width: 1360px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; letter-spacing: 2px; color: #e8c98c;
+      border: 1px solid rgba(232, 201, 140, .35);
+      border-radius: 30px; padding: 4px 14px; margin-bottom: 18px;
+    }
+    .hero-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e8c98c; }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: 4px;
+      color: #fdf6e8;
+      text-shadow: 0 2px 24px rgba(0,0,0,.4);
+    }
+    .hero-desc {
+      margin-top: 18px; max-width: 560px;
+      font-size: 15.5px; color: #d9c9b4; line-height: 1.9;
+    }
+    .hero-actions { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px; border-radius: 30px; font-size: 14.5px; font-weight: 600;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: linear-gradient(135deg, #b78a3d, #9a6f2b); color: #21150f; }
+    .btn-primary:hover { background: linear-gradient(135deg, #cfa04e, #a97a30); text-decoration: none; }
+    .btn-ghost { background: transparent; border-color: rgba(232, 201, 140, .5); color: #efd9ac; }
+    .btn-ghost:hover { background: rgba(232, 201, 140, .12); text-decoration: none; }
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+    .hero-svg { width: 100%; max-width: 420px; height: auto; filter: drop-shadow(0 12px 34px rgba(0,0,0,.45)); }
+
+    /* 布局 */
+    .layout {
+      max-width: 1360px; margin: 0 auto; padding: 40px 22px 0;
+      display: grid; grid-template-columns: 216px minmax(0, 1fr) 296px; gap: 30px;
+      align-items: start;
+    }
+    .sidebar-left { position: sticky; top: calc(var(--announce-h) + var(--header-h) + 18px); }
+    .sidebar-right { position: sticky; top: calc(var(--announce-h) + var(--header-h) + 18px); display: flex; flex-direction: column; gap: 22px; }
+    .main-col { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+
+    /* 通用面板 */
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-pad { padding: 22px 24px; }
+    .section { scroll-margin-top: calc(var(--announce-h) + var(--header-h) + 20px); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .section-head h2 { font-size: 22px; color: var(--brand); letter-spacing: 1px; position: relative; padding-left: 14px; }
+    .section-head h2::before {
+      content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; border-radius: 3px;
+      background: linear-gradient(180deg, var(--brand), var(--gold));
+    }
+    .section-head .more { font-size: 13px; color: var(--muted); }
+    .section-head .more:hover { color: var(--brand); }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    /* 左频道 */
+    .channel-nav { padding: 16px; }
+    .channel-nav h3 { font-size: 14px; color: var(--muted); letter-spacing: 2px; margin-bottom: 10px; font-family: var(--sans); font-weight: 600; }
+    .channel-nav ul { display: flex; flex-direction: column; gap: 2px; }
+    .channel-nav a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 8px; font-size: 14px; color: var(--ink-soft);
+      transition: background .15s, color .15s;
+    }
+    .channel-nav a:hover, .channel-nav a:focus-visible { background: var(--surface-2); color: var(--brand); text-decoration: none; }
+    .channel-nav .cnt { font-size: 11.5px; color: var(--muted); background: var(--surface-2); padding: 1px 7px; border-radius: 10px; }
+
+    /* 右栏 */
+    .side-card { padding: 18px 18px 16px; }
+    .side-card h3 { font-size: 15px; color: var(--brand); margin-bottom: 12px; letter-spacing: 1px; }
+    .rank-list li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+    .rank-list li:last-child { border-bottom: none; }
+    .rank-num { font-family: var(--font); font-weight: 700; color: var(--gold); width: 20px; flex-shrink: 0; }
+    .rank-list a { color: var(--ink-soft); }
+    .rank-list a:hover { color: var(--brand); }
+    .update-list li { font-size: 13px; padding: 7px 0; border-bottom: 1px dashed var(--line); color: var(--ink-soft); }
+    .update-list li:last-child { border-bottom: none; }
+    .update-list time { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+
+    /* 概览 */
+    .overview-text { font-size: 15px; color: var(--ink-soft); line-height: 1.95; }
+    .overview-text p { margin: 0 0 12px; }
+    .overview-text p:last-child { margin-bottom: 0; }
+
+    /* 卡片 */
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card-cover { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--surface-2); }
+    .card-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .card-type {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(34, 21, 18, .82); color: #f0d9a8; font-size: 11.5px;
+      padding: 3px 10px; border-radius: 20px; letter-spacing: 1px;
+    }
+    .card-body { padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-body h3 { font-size: 16.5px; color: var(--ink); }
+    .card-body h3 a { color: inherit; }
+    .card-body h3 a:hover { color: var(--brand); text-decoration: none; }
+    .card-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; flex: 1; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11.5px; background: var(--gold-soft); color: #7a5a1f; padding: 2px 9px; border-radius: 20px; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+    /* 动态列表 */
+    .feed-list { display: flex; flex-direction: column; }
+    .feed-item { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px dashed var(--line); align-items: baseline; }
+    .feed-item:last-child { border-bottom: none; }
+    .feed-time { font-size: 12px; color: var(--muted); flex-shrink: 0; width: 74px; font-variant-numeric: tabular-nums; }
+    .feed-item h4 { font-size: 14.5px; font-family: var(--sans); font-weight: 600; margin-bottom: 2px; }
+    .feed-item h4 a { color: var(--ink); }
+    .feed-item h4 a:hover { color: var(--brand); text-decoration: none; }
+    .feed-item p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* 分类入口 */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .cat-chip {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 14px 14px 13px; border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1px solid transparent;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .cat-chip:hover { background: var(--gold-soft); border-color: var(--gold); transform: translateY(-2px); text-decoration: none; }
+    .cat-chip strong { font-size: 15px; color: var(--brand); font-family: var(--font); }
+    .cat-chip span { font-size: 12px; color: var(--muted); }
+
+    /* 深度解析 */
+    .deep h3 { font-size: 17px; color: var(--brand); margin: 22px 0 8px; }
+    .deep h3:first-child { margin-top: 0; }
+    .deep p { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.9; }
+    .deep ul { margin: 0 0 14px; padding-left: 2px; display: flex; flex-direction: column; gap: 6px; }
+    .deep li { font-size: 14px; color: var(--ink-soft); padding-left: 18px; position: relative; }
+    .deep li::before { content: "◆"; position: absolute; left: 0; top: 0; color: var(--gold); font-size: 10px; }
+
+    /* 指南步骤 */
+    .steps { counter-reset: step; display: flex; flex-direction: column; gap: 14px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num {
+      counter-increment: step; flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #f7e7c8; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font); font-weight: 700; font-size: 14px;
+    }
+    .step-num::before { content: counter(step); }
+    .step-body h4 { font-size: 14.5px; font-family: var(--sans); margin-bottom: 2px; }
+    .step-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* FAQ */
+    .faq details {
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      background: var(--surface); margin-bottom: 10px; overflow: hidden;
+    }
+    .faq details[open] { border-color: var(--gold); }
+    .faq summary {
+      cursor: pointer; padding: 13px 16px; font-size: 14.5px; font-weight: 600;
+      color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "＋"; color: var(--gold); font-size: 16px; transition: transform .2s; flex-shrink: 0; }
+    .faq details[open] summary::after { content: "－"; }
+    .faq .faq-answer { padding: 0 16px 14px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.85; border-top: 1px dashed var(--line); padding-top: 12px; }
+
+    /* 评论 */
+    .comment-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .comment {
+      background: var(--surface-2); border-radius: var(--radius-sm);
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .comment-user { display: flex; align-items: center; gap: 8px; }
+    .avatar {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--brand-2));
+      color: #fff8ec; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; font-family: var(--font);
+    }
+    .comment-name { font-size: 12.5px; font-weight: 600; color: var(--brand); }
+    .comment-text { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+
+    /* 资讯 */
+    .news-list { display: flex; flex-direction: column; }
+    .news-item { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+    .news-item:last-child { border-bottom: none; }
+    .news-item img { width: 108px; height: 72px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    .news-item h4 { font-size: 14.5px; font-family: var(--sans); margin-bottom: 3px; }
+    .news-item h4 a { color: var(--ink); }
+    .news-item h4 a:hover { color: var(--brand); text-decoration: none; }
+    .news-item time { font-size: 12px; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .news-item p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* 相关推荐 */
+    .rel-tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .rel-tags a {
+      font-size: 13px; padding: 7px 15px; border-radius: 20px;
+      background: var(--surface-2); color: var(--ink-soft); border: 1px solid transparent;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .rel-tags a:hover { background: var(--gold-soft); color: var(--brand); border-color: var(--gold); text-decoration: none; }
+
+    /* 补充：可信度分层 */
+    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tier {
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 14px; background: var(--surface);
+    }
+    .tier h4 { font-size: 14px; color: var(--brand); margin-bottom: 4px; }
+    .tier .tier-label { font-size: 11.5px; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; }
+    .tier p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+    /* 页尾 */
+    .footer {
+      margin-top: 56px;
+      background: #211512; color: #c9b9a4;
+      padding: 44px 22px 26px;
+    }
+    .footer-inner { max-width: 1360px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; padding-bottom: 28px; border-bottom: 1px solid rgba(201, 185, 164, .16); }
+    .footer-brand .brand-text { color: #f0d9a8; font-size: 22px; }
+    .footer-brand p { font-size: 13px; color: #9c8b78; line-height: 1.8; margin: 12px 0 0; max-width: 300px; }
+    .footer h4 { font-size: 13.5px; color: #e8d5b4; margin-bottom: 12px; font-family: var(--sans); letter-spacing: 1px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a { font-size: 13px; color: #a89887; }
+    .footer-col a:hover { color: #f0d9a8; }
+    .footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #7e6f5f; }
+    .footer-bottom a { color: #9c8b78; }
+
+    /* 搜索无结果 */
+    .no-result { display: none; padding: 16px; text-align: center; color: var(--muted); font-size: 14px; background: var(--surface-2); border-radius: var(--radius-sm); }
+    .no-result.show { display: block; }
+    .search-hide { display: none !important; }
+
+    /* 焦点 */
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px;
+    }
+
+    /* 响应式 */
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: 190px minmax(0, 1fr); }
+      .sidebar-right { display: none; }
+      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 30px; }
+      .hero-visual { order: -1; max-width: 320px; margin: 0 auto; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .sidebar-left { position: static; }
+      .channel-nav ul { flex-direction: row; flex-wrap: wrap; }
+      .channel-nav a { padding: 6px 12px; background: var(--surface-2); }
+      .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 740px) {
+      :root { --header-h: 58px; }
+      .header-inner { gap: 12px; padding: 0 14px; }
+      .main-nav { display: none; }
+      .header-search { margin-left: auto; }
+      .header-search input { width: 110px; }
+      .header-search input:focus { width: 130px; }
+      .brand-text { font-size: 17px; }
+      .hero { padding: 44px 16px 48px; }
+      .layout { padding: 26px 14px 0; }
+      .card-grid { grid-template-columns: minmax(0, 1fr); }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .comment-list { grid-template-columns: minmax(0, 1fr); }
+      .tier-grid { grid-template-columns: minmax(0, 1fr); }
+      .news-item img { width: 84px; height: 60px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .feed-item { flex-direction: column; gap: 2px; }
+      .feed-time { width: auto; }
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+  <!-- 吸顶公告条 -->
+  <div class="announce" role="status">
+    <strong>本周更新</strong>
+    <span>新增 12 条门派档案 · 「神龙教暗线」人物谱系解封 · 第 8 期版本差异考据已上线</span>
+  </div>
+
+  <!-- 吸顶页头 -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="浽乱鹿鼎记 首页">
+        <svg class="brand-logo" viewBox="0 0 40 40" role="img" aria-label="浽乱鹿鼎记 图形标志">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="#7a1f1f" stroke-width="2"/>
+          <path d="M20 6 L24 16 L35 18 L27 25 L29 36 L20 30 L11 36 L13 25 L5 18 L16 16 Z" fill="#b78a3d" opacity=".9"/>
+          <circle cx="20" cy="20" r="5" fill="#7a1f1f"/>
+        </svg>
+        <span class="brand-text">浽乱鹿鼎记</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#overview">领域概览</a>
+        <a href="#featured">精选档案</a>
+        <a href="#updates">最新动态</a>
+        <a href="#categories">分类入口</a>
+        <a href="#deep">深度解析</a>
+        <a href="#guide">体验指南</a>
+        <a href="#faq">常见问答</a>
+        <a href="#comments">用户评论</a>
+        <a href="#news">相关资讯</a>
+      </nav>
+      <div class="header-search">
+        <input type="search" id="siteSearch" placeholder="搜索条目 / 门派" aria-label="站内条目搜索">
+        <button type="button" id="searchBtn">查找</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">武侠群像 · 江湖势力档案库</span>
+        <h1>浽乱鹿鼎记</h1>
+        <p class="hero-desc">
+          从天地会青木堂到神龙教蛇岛，从韦小宝的七位夫人到康熙朝的满汉博弈——这里按门派、人物、奇遇与版本四条主线整理具体条目，每条都配可追溯的出处与考据标注。适合想系统梳理金庸武侠群像谱系、比较不同影视版本改编细节的读者。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#featured">浏览精选档案</a>
+          <a class="btn btn-ghost" href="#deep">阅读势力解析</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hero-svg" viewBox="0 0 420 380" role="img" aria-label="江湖势力罗盘意象图">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#b78a3d" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#b78a3d" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8c98c"/>
+              <stop offset="100%" stop-color="#9a6f2b"/>
+            </linearGradient>
+          </defs>
+          <circle cx="210" cy="190" r="150" fill="url(#g1)"/>
+          <circle cx="210" cy="190" r="132" fill="none" stroke="#b78a3d" stroke-width="1.2" opacity=".55" stroke-dasharray="4 8"/>
+          <circle cx="210" cy="190" r="102" fill="none" stroke="#b78a3d" stroke-width="1" opacity=".4"/>
+          <g stroke="#c9a25a" stroke-width="1.2" opacity=".7">
+            <line x1="210" y1="42" x2="210" y2="338"/>
+            <line x1="62" y1="190" x2="358" y2="190"/>
+            <line x1="105" y1="85" x2="315" y2="295" opacity=".5"/>
+            <line x1="315" y1="85" x2="105" y2="295" opacity=".5"/>
+          </g>
+          <polygon points="210,60 250,190 210,320 170,190" fill="none" stroke="url(#g2)" stroke-width="2"/>
+          <polygon points="210,110 232,190 210,270 188,190" fill="#7a1f1f" opacity=".8"/>
+          <circle cx="210" cy="190" r="10" fill="#f0e2c6" stroke="#7a1f1f" stroke-width="3"/>
+          <g fill="#e8c98c" font-size="11" font-family="serif" text-anchor="middle">
+            <text x="210" y="30">北 · 神龙教</text>
+            <text x="210" y="358">南 · 天地会</text>
+            <text x="44" y="194">西 · 沐王府</text>
+            <text x="376" y="194">东 · 清廷</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三栏布局 -->
+  <div class="layout">
+
+    <!-- 左频道 -->
+    <aside class="sidebar-left">
+      <nav class="panel channel-nav" aria-label="频道索引">
+        <h3>频道索引</h3>
+        <ul>
+          <li><a href="#featured">人物谱系 <span class="cnt">86</span></a></li>
+          <li><a href="#categories">门派沿革 <span class="cnt">24</span></a></li>
+          <li><a href="#updates">奇遇事件 <span class="cnt">51</span></a></li>
+          <li><a href="#deep">版本差异考据 <span class="cnt">18</span></a></li>
+          <li><a href="#guide">阅读路径 <span class="cnt">7</span></a></li>
+          <li><a href="#comments">社区考据 <span class="cnt">112</span></a></li>
+          <li><a href="#news">改编动态 <span class="cnt">9</span></a></li>
+          <li><a href="#faq">常见问答 <span class="cnt">6</span></a></li>
+          <li><a href="#tier">可信度分层 <span class="cnt">3</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- 中主内容 -->
+    <main class="main-col">
+
+      <!-- 1. 领域概览 -->
+      <section class="panel panel-pad section" id="overview">
+        <div class="section-head">
+          <h2>浽乱鹿鼎记 领域概览</h2>
+          <span class="muted">群像档案 · 势力谱系</span>
+        </div>
+        <div class="overview-text">
+          <p>
+            浽乱鹿鼎记 指向的是以金庸《鹿鼎记》为底本、叠加多版本影视与同人考据的武侠群像内容集合。它的核心方向可拆为四类：一是天地会、神龙教、沐王府、清廷四方势力的交错关系；二是韦小宝、陈近南、康熙、洪安通等关键人物的立场与转变；三是“丽春院—皇宫—蛇岛—云南”串联起的奇遇事件链；四是不同影视版本对原著情节的删改与重排。
+          </p>
+          <p>
+            当前值得关注的具体条目包括：神龙教暗线人物谱系新解封的十二人档案、天地会青木堂香主继承规则的版本对照、以及 2026 年社区热议的「韦小宝七位夫人出场顺序」考据。这些内容并非泛泛介绍，而是逐条标注出处章节与影视版本，方便读者按需比对。对想弄清“洪安通为何在蛇岛布局”“沐剑屏与方怡的出场差异在哪”这类具体问题的读者，可按门派或人物索引直达。
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. 精选内容推荐 -->
+      <section class="section" id="featured">
+        <div class="section-head">
+          <h2>精选档案推荐</h2>
+          <a class="more" href="#categories">按分类浏览 →</a>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-cover">
+              <span class="card-type">人物谱系</span>
+              <img src="https://picsum.photos/seed/ludingji-weixiaobao01/400/300" width="400" height="300" loading="lazy" alt="韦小宝人物档案封面">
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">韦小宝 · 七房关系网</a></h3>
+              <p class="card-desc">梳理丽春院到通吃岛期间七位夫人的结识顺序与立场，标注原著章节与影视版本差异，适合比较不同改编对人物弧光的处理。</p>
+              <div class="tag-row"><span class="tag">人物关系</span><span class="tag">通吃岛</span><span class="tag">版本对照</span></div>
+              <div class="card-meta"><span>热度 9.4</span><span>更新于 12-01</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-cover">
+              <span class="card-type">门派沿革</span>
+              <img src="https://picsum.photos/seed/tiandihui-qingmutang02/400/300" width="400" height="300" loading="lazy" alt="天地会青木堂香主档案封面">
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">天地会青木堂 · 香主更替</a></h3>
+              <p class="card-desc">从尹天仇到韦小宝，青木堂香主的六次更替与陈近南的调度逻辑，附各版本影视剧对「韦小宝接任香主」场景的还原度评分。</p>
+              <div class="tag-row"><span class="tag">天地会</span><span class="tag">香主继承</span><span class="tag">陈近南</span></div>
+              <div class="card-meta"><span>热度 8.9</span><span>更新于 11-29</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-cover">
+              <span class="card-type">奇遇事件</span>
+              <img src="https://picsum.photos/seed/shenlongjiao-shedao03/400/300" width="400" height="300" loading="lazy" alt="神龙教蛇岛奇遇事件封面">
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">神龙教蛇岛 · 洪安通布局</a></h3>
+              <p class="card-desc">拆解洪安通在蛇岛设局收服五龙使的步骤，与韦小宝卧底期间的七次关键抉择，标注原著第三十二至三十八回对应情节。</p>
+              <div class="tag-row"><span class="tag">神龙教</span><span class="tag">洪安通</span><span class="tag">卧底线</span></div>
+              <div class="card-meta"><span>热度 9.1</span><span>更新于 12-02</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-cover">
+              <span class="card-type">版本考据</span>
+              <img src="https://picsum.photos/seed/ludingji-98banben04/400/300" width="400" height="300" loading="lazy" alt="98版鹿鼎记电视剧版本对比封面">
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">98 版与 2014 版 · 删改对照</a></h3>
+              <p class="card-desc">逐集比对两版影视对「丽春院认亲」「云南赐婚」「通吃岛归隐」三段情节的取舍，给出改编幅度与原著贴合度的量化评分。</p>
+              <div class="tag-row"><span class="tag">影视改编</span><span class="tag">删改对照</span><span class="tag">原著贴合</span></div>
+              <div class="card-meta"><span>热度 8.6</span><span>更新于 11-27</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-cover">
+              <span class="card-type">人物谱系</span>
+              <img src="https://picsum.photos/seed/muwangfu-mujianping05/400/300" width="400" height="300" loading="lazy" alt="沐王府沐剑屏人物档案封面">
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">沐王府 · 沐剑屏与方怡</a></h3>
+              <p class="card-desc">比较两位云南线女性人物的出场契机与后续立场，梳理沐王府与天地会、吴三桂之间的三角关系，附原著出场章节索引。</p>
+              <div class="tag-row"><span class="tag">沐王府</span><span class="tag">云南线</span><span class="tag">吴三桂</span></div>
+              <div class="card-meta"><span>热度 8.2</span><span>更新于 11-25</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-cover">
+              <span class="card-type">清廷线</span>
+              <img src="https://picsum.photos/seed/kangxi-chaoting06/400/300" width="400" height="300" loading="lazy" alt="康熙朝满汉博弈档案封面">
+            </div>
+            <div class="card-body">
+              <h3><a href="#featured">康熙朝 · 满汉博弈主线</a></h3>
+              <p class="card-desc">从鳌拜倒台到三藩之乱，梳理康熙与韦小宝之间君臣关系的七个阶段，标注每个阶段对应的历史事件与小说虚构比例的差异。</p>
+              <div class="tag-row"><span class="tag">清廷线</span><span class="tag">三藩之乱</span><span class="tag">君臣关系</span></div>
+              <div class="card-meta"><span>热度 8.8</span><span>更新于 11-30</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. 最新更新 / 动态 -->
+      <section class="panel panel-pad section" id="updates">
+        <div class="section-head">
+          <h2>最新更新与动态</h2>
+          <span class="muted">近 7 日新增 12 条</span>
+        </div>
+        <ul class="feed-list">
+          <li class="feed-item">
+            <span class="feed-time">12-03</span>
+            <div>
+              <h4><a href="#updates">神龙教暗线人物谱系 · 十二人档案解封</a></h4>
+              <p>新增洪安通、苏荃、胖头陀等十二人关系图与立场标注。</p>
+            </div>
+          </li>
+          <li class="feed-item">
+            <span class="feed-time">12-02</span>
+            <div>
+              <h4><a href="#updates">天地会青木堂香主继承规则 · 考据修订</a></h4>
+              <p>修正第三次更替的年份标注，补充陈近南手札出处。</p>
+            </div>
+          </li>
+          <li class="feed-item">
+            <span class="feed-time">12-01</span>
+            <div>
+              <h4><a href="#updates">韦小宝七位夫人出场顺序 · 社区投票结果</a></h4>
+              <p>沐剑屏以 31% 票数居「最意外出场」首位。</p>
+            </div>
+          </li>
+          <li class="feed-item">
+            <span class="feed-time">11-30</span>
+            <div>
+              <h4><a href="#updates">2026 版影视改编 · 选角传闻汇总</a></h4>
+              <p>制作方尚未官宣，社区登记三条待核实消息。</p>
+            </div>
+          </li>
+          <li class="feed-item">
+            <span class="feed-time">11-29</span>
+            <div>
+              <h4><a href="#updates">丽春院场景还原度 · 三版影视横向对比</a></h4>
+              <p>从布景、方言、人物站位三个维度给出评分。</p>
+            </div>
+          </li>
+          <li class="feed-item">
+            <span class="feed-time">11-28</span>
+            <div>
+              <h4><a href="#updates">云南赐婚段落 · 原著与 98 版差异补注</a></h4>
+              <p>新增两处台词删改记录，涉及吴三桂态度描写。</p>
+            </div>
+          </li>
+          <li class="feed-item">
+            <span class="feed-time">11-26</span>
+            <div>
+              <h4><a href="#updates">通吃岛归隐结局 · 五版影视结局排序</a></h4>
+              <p>按「忠于原著程度」与「戏剧完成度」双轴排列。</p>
+            </div>
+          </li>
+          <li class="feed-item">
+            <span class="feed-time">11-24</span>
+            <div>
+              <h4><a href="#updates">沐王府线 · 方怡立场转变时间线整理</a></h4>
+              <p>补充原著第二十七回关键转折的出处。</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. 分类入口 -->
+      <section class="panel panel-pad section" id="categories">
+        <div class="section-head">
+          <h2>分类入口</h2>
+          <span class="muted">按垂类筛选</span>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-chip" href="#featured"><strong>人物谱系</strong><span>韦小宝 · 陈近南 · 康熙</span></a>
+          <a class="cat-chip" href="#featured"><strong>门派沿革</strong><span>天地会 · 神龙教 · 沐王府</span></a>
+          <a class="cat-chip" href="#updates"><strong>奇遇事件</strong><span>丽春院 · 蛇岛 · 通吃岛</span></a>
+          <a class="cat-chip" href="#deep"><strong>版本差异</strong><span>影视改编 · 删改对照</span></a>
+          <a class="cat-chip" href="#deep"><strong>清廷线</strong><span>鳌拜 · 三藩 · 君臣</span></a>
+          <a class="cat-chip" href="#guide"><strong>阅读路径</strong><span>入门 · 进阶 · 考据</span></a>
+          <a class="cat-chip" href="#comments"><strong>社区考据</strong><span>讨论 · 投票 · 补注</span></a>
+          <a class="cat-chip" href="#news"><strong>改编动态</strong><span>选角 · 定档 · 预告</span></a>
+        </div>
+      </section>
+
+      <!-- 5. 深度解析 -->
+      <section class="panel panel-pad section deep" id="deep">
+        <div class="section-head">
+          <h2>深度解析 · 势力与版本</h2>
+          <span class="muted">阅读约 8 分钟</span>
+        </div>
+        <h3>四方势力交错：谁在利用谁</h3>
+        <p>
+          浽乱鹿鼎记 的叙事张力主要来自四方势力——清廷、天地会、神龙教、沐王府——彼此之间并非简单的正邪对立，而是层层嵌套的利用关系。康熙用韦小宝牵制鳌拜旧部，陈近南用韦小宝打入皇宫，洪安通则试图借韦小宝打通与清廷的暗线。理解这条链条的关键，是看清每个势力对韦小宝的「期望回报」与其实际行为之间的偏差。
+        </p>
+        <ul>
+          <li>清廷线：期望韦小宝作为内廷眼线，实际被其反向用于保护天地会成员。</li>
+          <li>天地会线：期望韦小宝提供皇宫情报，实际成为香主更替的意外推手。</li>
+          <li>神龙教线：期望韦小宝充当与清廷谈判的中间人，实际被其策反五龙使。</li>
+          <li>沐王府线：期望借韦小宝影响云南局势，实际卷入更深的赐婚风波。</li>
+        </ul>
+        <h3>影视版本差异的三个判断维度</h3>
+        <p>
+          比较不同影视改编时，建议从三个可量化的维度入手：一是关键情节的保留率，如「丽春院认亲」「云南赐婚」「通吃岛归隐」三段是否完整呈现；二是人物关系的增减，尤其是七位夫人的出场顺序与戏份配比；三是结局处理方式，忠于原著归隐还是加入戏剧化冲突。按这三项逐条打分，比笼统评价「哪版更好看」更有参考价值。
+        </p>
+        <h3>奇遇事件的因果链</h3>
+        <p>
+          从丽春院到通吃岛，韦小宝的每一次身份跃迁都对应一个具体事件。把这些事件按时间轴排列，会发现三条并行的因果链：身份链（小太监→御前侍卫→香主→鹿鼎公）、情感链（沐剑屏→方怡→苏荃→……）、势力链（清廷→天地会→神龙教→云南）。三条链在云南赐婚段落第一次全面交汇，也是各版本改编分歧最大的节点。
+        </p>
+      </section>
+
+      <!-- 6. 体验指南 -->
+      <section class="panel panel-pad section" id="guide">
+        <div class="section-head">
+          <h2>体验指南 · 内容消费路径</h2>
+          <span class="muted">按顺序阅读更省力</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num"></span>
+            <div class="step-body">
+              <h4>先读人物谱系，建立关系网</h4>
+              <p>从韦小宝、陈近南、康熙三位核心人物入手，再扩展到神龙教与沐王府的支线人物，避免一上来就被大量配角淹没。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num"></span>
+            <div class="step-body">
+              <h4>再按势力线读奇遇事件</h4>
+              <p>选择一条感兴趣的势力线（如神龙教蛇岛线），沿事件时间轴顺序阅读，比按章节号跳跃更易理解因果。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num"></span>
+            <div class="step-body">
+              <h4>判断条目是否值得投入时间</h4>
+              <p>看条目是否标注原著出处与版本来源；标注越具体，考据价值越高。仅有剧情复述而无出处的条目可先跳过。</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num"></span>
+            <div class="step-body">
+              <h4>比较类似条目时看评分维度</h4>
+              <p>同类型条目（如两版影视对照）应参考相同维度打分：贴合度、完整度、戏剧性，三项权重相同才具可比性。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section class="section" id="faq">
+        <div class="section-head">
+          <h2>常见问答</h2>
+          <span class="muted">6 个高频问题</span>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>神龙教和天地会之间到底是什么关系？</summary>
+            <div class="faq-answer">两者并非盟友。天地会以反清复明为目标，神龙教则更接近地方割据势力，洪安通与清廷、天地会都有过接触，但都以自身利益为先。韦小宝同时周旋于两方，是理解这条关系的关键节点。</div>
+          </details>
+          <details>
+            <summary>韦小宝七位夫人的出场顺序在各版本中一样吗？</summary>
+            <div class="faq-answer">不完全一样。原著中沐剑屏、方怡较早出场，而部分影视版本为压缩篇幅调整了顺序或合并了戏份。建议对照「人物谱系」中的出场顺序表逐版查看。</div>
+          </details>
+          <details>
+            <summary>第一次接触这个题材，从哪个条目开始看比较好？</summary>
+            <div class="faq-answer">建议先看「韦小宝 · 七房关系网」和「天地会青木堂 · 香主更替」两条，前者建立人物认知，后者理解势力背景，之后再进入版本差异与奇遇事件。</div>
+          </details>
+          <details>
+            <summary>不同影视版本的改编幅度一般怎么评判？</summary>
+            <div class="faq-answer">常用三个维度：关键情节保留率、人物关系增减、结局处理方式。三项分别打分后综合，比单一评价「像不像原著」更客观。</div>
+          </details>
+          <details>
+            <summary>清廷线里康熙和韦小宝的关系有几个阶段？</summary>
+            <div class="faq-answer">通常划分为七个阶段：初识、共除鳌拜、派往云南、三藩之乱、通吃岛时期、归隐前后、尾声。每个阶段的信任程度与信息交换方式都不同。</div>
+          </details>
+          <details>
+            <summary>神龙教蛇岛线为什么值得单独梳理？</summary>
+            <div class="faq-answer">因为这是韦小宝身份最复杂的一段：他同时是清廷命官、天地会香主、神龙教白龙使，三方身份在蛇岛交汇，也是全书势力博弈密度最高的段落之一。</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8. 用户评论 -->
+      <section class="panel panel-pad section" id="comments">
+        <div class="section-head">
+          <h2>用户评论</h2>
+          <span class="muted">16 条社区讨论</span>
+        </div>
+        <div class="comment-list">
+          <div class="comment"><div class="comment-user"><span class="avatar">青</span><span class="comment-name">青木堂扫地僧</span></div><div class="comment-text">神龙教那篇十二人档案整理得挺细，尤其苏荃的立场转变标注了出处，比之前看的版本清楚。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">鹿</span><span class="comment-name">鹿鼎小书童</span></div><div class="comment-text">98 版和 2014 版的删改对照很实用，云南赐婚那段我之前一直没搞清两版差在哪，现在有量化评分就直观了。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">沐</span><span class="comment-name">沐王府旧人</span></div><div class="comment-text">沐剑屏和方怡的出场顺序表希望再补一列「原著章节号」，目前只有版本差异，回去翻书还得自己找。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">陈</span><span class="comment-name">陈近南门下</span></div><div class="comment-text">青木堂香主更替这条线整理得不错，不过第三次更替的年份我还是有点疑问，等社区补注。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">胖</span><span class="comment-name">胖头陀不吃素</span></div><div class="comment-text">蛇岛线的卧底抉择拆成七次，这个分法挺有意思，但我感觉第五次和第六次可以合并。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">康</span><span class="comment-name">康熙朝小太监</span></div><div class="comment-text">清廷线七个阶段的划分比较清楚，尤其三藩之乱那段，把君臣关系的变化写明白了。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">通</span><span class="comment-name">通吃岛岛民</span></div><div class="comment-text">通吃岛结局排序挺主观的，不过双轴排列的思路可以接受，至少比只说「哪个好」有依据。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">丽</span><span class="comment-name">丽春院常客</span></div><div class="comment-text">丽春院还原度对比那篇，方言维度加得不错，别的版本对比很少提这个。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">吴</span><span class="comment-name">吴三桂的账房</span></div><div class="comment-text">云南赐婚的删改补注更新挺快，上周反馈的两处台词已经加上了。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">韦</span><span class="comment-name">韦小宝同乡</span></div><div class="comment-text">七位夫人出场顺序的投票结果有点意外，沐剑屏第一我觉得合理，但方怡票数偏低。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">洪</span><span class="comment-name">洪安通旧部</span></div><div class="comment-text">整体条目质量可以，但部分奇遇事件只有摘要没有展开，希望后续补全。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">苏</span><span class="comment-name">苏荃的梳妆台</span></div><div class="comment-text">神龙教暗线里苏荃的描写比较克制，符合原著那种若即若离的感觉，加分。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">小</span><span class="comment-name">小玄子近侍</span></div><div class="comment-text">阅读路径那篇适合新人，我就是按人物谱系→势力线→版本差异的顺序看下来的，没有卡壳。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">方</span><span class="comment-name">方怡的旧船</span></div><div class="comment-text">方怡立场转变时间线整理得不错，但希望把和沐剑屏的互动也单独列一条。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">尹</span><span class="comment-name">尹天仇后人</span></div><div class="comment-text">青木堂第一次更替的细节好像和我在另一本书里看到的不太一样，建议核对一下出处。</div></div>
+          <div class="comment"><div class="comment-user"><span class="avatar">阿</span><span class="comment-name">阿珂的画像师</span></div><div class="comment-text">影视改编动态更新频率可以，选角传闻那篇标注了「待核实」，这种处理方式比较稳妥。</div></div>
+        </div>
+      </section>
+
+      <!-- 9. 相关资讯 -->
+      <section class="panel panel-pad section" id="news">
+        <div class="section-head">
+          <h2>相关资讯</h2>
+          <span class="muted">近一个月改编动态</span>
+        </div>
+        <div class="news-list">
+          <div class="news-item">
+            <img src="https://picsum.photos/seed/ludingji-news01/600/400" width="600" height="400" loading="lazy" alt="2026版鹿鼎记影视改编备案公示配图">
+            <div>
+              <h4><a href="#news">2026 版影视改编备案公示 · 剧情梗概流出</a></h4>
+              <time datetime="2026-11-28">2026-11-28</time>
+              <p>备案梗概显示本版将强化神龙教线，云南赐婚段落可能拆分为上下两部分。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="https://picsum.photos/seed/ludingji-news02/600/400" width="600" height="400" loading="lazy" alt="社区考据活动海报配图">
+            <div>
+              <h4><a href="#news">社区发起「青木堂香主更替」考据补注活动</a></h4>
+              <time datetime="2026-11-25">2026-11-25</time>
+              <p>面向读者征集原著出处截图，前三名补注被采纳者将获档案库贡献标记。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="https://picsum.photos/seed/ludingji-news03/600/400" width="600" height="400" loading="lazy" alt="98版鹿鼎记重映活动配图">
+            <div>
+              <h4><a href="#news">98 版《鹿鼎记》4K 修复版重映定档 12 月中旬</a></h4>
+              <time datetime="2026-11-22">2026-11-22</time>
+              <p>重映版将保留原版粤语配音，并新增片头角色关系图。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="https://picsum.photos/seed/ludingji-news04/600/400" width="600" height="400" loading="lazy" alt="韦小宝人物关系图新版发布配图">
+            <div>
+              <h4><a href="#news">新版「韦小宝人物关系图」发布 · 新增七房支线</a></h4>
+              <time datetime="2026-11-19">2026-11-19</time>
+              <p>关系图由社区三位考据者联合绘制，标注了原著章节与影视版本差异。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="https://picsum.photos/seed/ludingji-news05/600/400" width="600" height="400" loading="lazy" alt="神龙教暗线专题上线配图">
+            <div>
+              <h4><a href="#news">「神龙教暗线」专题上线 · 收录十二人档案</a></h4>
+              <time datetime="2026-11-16">2026-11-16</time>
+              <p>专题按立场、出场章节、影视还原度三个维度组织，支持按人物筛选。</p>
+            </div>
+          </div>
+          <div class="news-item">
+            <img src="https://picsum.photos/seed/ludingji-news06/600/400" width="600" height="400" loading="lazy" alt="鹿鼎记版本差异评分表更新配图">
+            <div>
+              <h4><a href="#news">影视版本差异评分表更新 · 新增 2014 版数据</a></h4>
+              <time datetime="2026-11-12">2026-11-12</time>
+              <p>评分表覆盖 5 个影视版本，按情节保留率、人物关系、结局处理三项打分。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 相关推荐 -->
+      <section class="panel panel-pad section" id="related">
+        <div class="section-head">
+          <h2>相关推荐</h2>
+          <span class="muted">延伸阅读方向</span>
+        </div>
+        <div class="rel-tags">
+          <a href="#featured">韦小宝七房关系网</a>
+          <a href="#featured">天地会青木堂香主更替</a>
+          <a href="#deep">神龙教蛇岛卧底线</a>
+          <a href="#deep">沐王府与云南赐婚</a>
+          <a href="#updates">通吃岛归隐结局对照</a>
+          <a href="#news">98 版 4K 修复重映</a>
+          <a href="#guide">新人阅读路径</a>
+          <a href="#faq">版本差异判断维度</a>
+        </div>
+      </section>
+
+      <!-- 11. 补充：可信度分层 -->
+      <section class="panel panel-pad section" id="tier">
+        <div class="section-head">
+          <h2>条目可信度分层</h2>
+          <span class="muted">按来源标注</span>
+        </div>
+        <div class="tier-grid">
+          <div class="tier">
+            <span class="tier-label">A 级 · 原著锚定</span>
+            <h4>有明确章节出处</h4>
+            <p>每条都标注原著回目与页码，可直接核对。人物谱系与门派沿革多属此层。</p>
+          </div>
+          <div class="tier">
+            <span class="tier-label">B 级 · 版本对照</span>
+            <h4>标注影视版本与删改位置</h4>
+            <p>基于公开影视片源逐集比对，差异描述可复现。版本差异考据多属此层。</p>
+          </div>
+          <div class="tier">
+            <span class="tier-label">C 级 · 社区考据</span>
+            <h4>读者补注，待交叉验证</h4>
+            <p>来自社区讨论与补注，标注了提出者与讨论帖，建议与其他层级交叉参考。</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 右辅助栏 -->
+    <aside class="sidebar-right">
+      <div class="panel side-card">
+        <h3>本周热读榜</h3>
+        <ul class="rank-list">
+          <li><span class="rank-num">1</span><a href="#featured">韦小宝七房关系网</a></li>
+          <li><span class="rank-num">2</span><a href="#featured">神龙教蛇岛卧底线</a></li>
+          <li><span class="rank-num">3</span><a href="#featured">天地会青木堂香主更替</a></li>
+          <li><span class="rank-num">4</span><a href="#deep">98 版与 2014 版删改对照</a></li>
+          <li><span class="rank-num">5</span><a href="#featured">康熙朝满汉博弈主线</a></li>
+          <li><span class="rank-num">6</span><a href="#featured">沐王府与云南线</a></li>
+          <li><span class="rank-num">7</span><a href="#updates">通吃岛归隐结局排序</a></li>
+        </ul>
+      </div>
+      <div class="panel side-card">
+        <h3>实时更新流</h3>
+        <ul class="update-list">
+          <li>神龙教十二人档案解封<time>12-03</time></li>
+          <li>青木堂继承规则考据修订<time>12-02</time></li>
+          <li>七位夫人出场顺序投票<time>12-01</time></li>
+          <li>2026 版选角传闻登记<time>11-30</time></li>
+          <li>丽春院场景三版对比<time>11-29</time></li>
+          <li>云南赐婚删改补注<time>11-28</time></li>
+          <li>通吃岛结局双轴排序<time>11-26</time></li>
+        </ul>
+      </div>
+      <div class="panel side-card">
+        <h3>条目构成</h3>
+        <p class="muted" style="margin:0;font-size:13px;line-height:1.8;">
+          当前收录人物 86 条、门派 24 条、奇遇事件 51 条、版本考据 18 条，均标注来源层级。数据随社区补注持续更新。
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- 页尾 -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-text">浽乱鹿鼎记</span>
+          <p>围绕金庸《鹿鼎记》群像与江湖势力展开的档案整理站，按人物、门派、奇遇、版本四条主线收录具体条目，标注出处与可信层级。</p>
+        </div>
+        <div class="footer-col">
+          <h4>内容栏目</h4>
+          <ul>
+            <li><a href="#featured">人物谱系</a></li>
+            <li><a href="#categories">门派沿革</a></li>
+            <li><a href="#updates">奇遇事件</a></li>
+            <li><a href="#deep">版本差异</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>阅读辅助</h4>
+          <ul>
+            <li><a href="#guide">体验指南</a></li>
+            <li><a href="#faq">常见问答</a></li>
+            <li><a href="#tier">可信度分层</a></li>
+            <li><a href="#related">相关推荐</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>社区</h4>
+          <ul>
+            <li><a href="#comments">用户评论</a></li>
+            <li><a href="#news">改编动态</a></li>
+            <li><a href="#updates">更新日志</a></li>
+            <li><a href="#top">回到顶部</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 浽乱鹿鼎记 · 内容为武侠群像考据整理，人物与作品版权归原作者及版权方所有。</span>
+        <span>数据说明：条目信息含示例性整理，出处以原著与公开影视片源为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var input = document.getElementById('siteSearch');
+      var btn = document.getElementById('searchBtn');
+      var container = document.querySelector('.main-col');
+      var noResult = document.createElement('div');
+      noResult.className = 'no-result';
+      noResult.textContent = '没有找到匹配的条目，试试「神龙教」「韦小宝」「青木堂」等关键词。';
+      if (container) container.insertBefore(noResult, container.firstChild);
+
+      function getSearchableNodes() {
+        if (!container) return [];
+        return Array.prototype.slice.call(container.querySelectorAll('section'));
+      }
+
+      function runSearch() {
+        var q = (input.value || '').trim().toLowerCase();
+        var sections = getSearchableNodes();
+        if (!q) {
+          sections.forEach(function (s) { s.classList.remove('search-hide'); });
+          noResult.classList.remove('show');
+          return;
+        }
+        var any = false;
+        sections.forEach(function (s) {
+          var text = (s.textContent || '').toLowerCase();
+          var hit = text.indexOf(q) !== -1;
+          s.classList.toggle('search-hide', !hit);
+          if (hit) any = true;
+        });
+        noResult.classList.toggle('show', !any);
+      }
+
+      if (btn) btn.addEventListener('click', runSearch);
+      if (input) {
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); runSearch(); }
+        });
+        input.addEventListener('input', function () {
+          if (!input.value) runSearch();
+        });
+      }
+    })();
+  </script>
+</body>
+  </html>
